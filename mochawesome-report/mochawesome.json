@@ -1,0 +1,250 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 5,
+    "passes": 5,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-25T10:23:30.338Z",
+    "end": "2026-12-25T10:23:46.631Z",
+    "duration": 16293,
+    "testsRegistered": 5,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "b8ffebd7-682e-4cef-9a2b-b5ff2b8693a7",
+      "title": "",
+      "fullFile": "C:\\Users\\Heri\\Downloads\\Web-UI-CuraHealthcare\\test\\login.test.js",
+      "file": "\\test\\login.test.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "fdbf77d9-b70c-427d-8389-684262ddee7d",
+          "title": "CURA Healthcare - Login Automation",
+          "fullFile": "C:\\Users\\Heri\\Downloads\\Web-UI-CuraHealthcare\\test\\login.test.js",
+          "file": "\\test\\login.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"CURA Healthcare - Login Automation\"",
+              "fullTitle": "CURA Healthcare - Login Automation \"before all\" hook in \"CURA Healthcare - Login Automation\"",
+              "timedOut": false,
+              "duration": 5074,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "console.log('Starting Chrome Browser...');\ndriver = await new Builder()\n    .forBrowser('chrome')\n    .build();\nawait driver.manage().window().maximize();",
+              "err": {},
+              "uuid": "a1aa96cc-9210-4dec-a3d0-476ffc21e6bd",
+              "parentUUID": "fdbf77d9-b70c-427d-8389-684262ddee7d",
+              "isHook": true,
+              "skipped": false
+            },
+            {
+              "title": "\"before each\" hook in \"CURA Healthcare - Login Automation\"",
+              "fullTitle": "CURA Healthcare - Login Automation \"before each\" hook in \"CURA Healthcare - Login Automation\"",
+              "timedOut": false,
+              "duration": 783,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "console.log('Opening CURA Login Page...');\nawait driver.get(URL);\nconst appointmentButton = await driver.wait(\n    until.elementLocated(By.id('btn-make-appointment')),\n    15000\n);\nawait appointmentButton.click();\nawait driver.wait(\n    until.elementLocated(By.id('txt-username')),\n    15000\n);",
+              "err": {},
+              "uuid": "037f6034-1b5b-4d90-8ab5-2cf8e9c4d14b",
+              "parentUUID": "fdbf77d9-b70c-427d-8389-684262ddee7d",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"CURA Healthcare - Login Automation\"",
+              "fullTitle": "CURA Healthcare - Login Automation \"after all\" hook in \"CURA Healthcare - Login Automation\"",
+              "timedOut": false,
+              "duration": 435,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "console.log('Closing Chrome Browser...');\nif (driver) {\n    await driver.quit();\n}",
+              "err": {},
+              "uuid": "493604cc-37ba-49ea-81f6-09352f028e7d",
+              "parentUUID": "fdbf77d9-b70c-427d-8389-684262ddee7d",
+              "isHook": true,
+              "skipped": false
+            },
+            {
+              "title": "\"after each\" hook in \"CURA Healthcare - Login Automation\"",
+              "fullTitle": "CURA Healthcare - Login Automation \"after each\" hook in \"CURA Healthcare - Login Automation\"",
+              "timedOut": false,
+              "duration": 7,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "console.log('Cleaning browser cookies...');\nawait driver.manage().deleteAllCookies();",
+              "err": {},
+              "uuid": "56ab21ac-3777-4d1e-bde7-e9b03e067e7c",
+              "parentUUID": "fdbf77d9-b70c-427d-8389-684262ddee7d",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "TC-001 - Verify login page is displayed",
+              "fullTitle": "CURA Healthcare - Login Automation TC-001 - Verify login page is displayed",
+              "timedOut": false,
+              "duration": 84,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const username = await driver.findElement(\n            By.id('txt-username')\n        );\n        const password = await driver.findElement(\n            By.id('txt-password')\n        );\n        const loginButton = await driver.findElement(\n            By.id('btn-login')\n        );\n        assert.equal(await username.isDisplayed(), true);\n        assert.equal(await password.isDisplayed(), true);\n        assert.equal(await loginButton.isDisplayed(), true);\n        console.log('Login page displayed successfully.');",
+              "err": {},
+              "uuid": "02113549-8c7d-47ba-a282-ca976735edbe",
+              "parentUUID": "fdbf77d9-b70c-427d-8389-684262ddee7d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-002 - Login with empty username and password",
+              "fullTitle": "CURA Healthcare - Login Automation TC-002 - Login with empty username and password",
+              "timedOut": false,
+              "duration": 792,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.findElement(\n            By.id('btn-login')\n        ).click();\n        const errorMessage = await driver.wait(\n            until.elementLocated(By.css('.text-danger')),\n            10000\n        );\n        assert.ok(\n            (await errorMessage.getText()).includes('Login failed')\n        );",
+              "err": {},
+              "uuid": "582df527-5027-43b9-87fc-9339d8c6767a",
+              "parentUUID": "fdbf77d9-b70c-427d-8389-684262ddee7d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-003 - Login with invalid username",
+              "fullTitle": "CURA Healthcare - Login Automation TC-003 - Login with invalid username",
+              "timedOut": false,
+              "duration": 1067,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.findElement(\n            By.id('txt-username')\n        ).sendKeys('wronguser');\n        await driver.findElement(\n            By.id('txt-password')\n        ).sendKeys('ThisIsNotAPassword');\n        await driver.findElement(\n            By.id('btn-login')\n        ).click();\n        const errorMessage = await driver.wait(\n            until.elementLocated(By.css('.text-danger')),\n            10000\n        );\n        assert.ok(\n            (await errorMessage.getText()).includes('Login failed')\n        );",
+              "err": {},
+              "uuid": "3a1b1eaa-35ea-413c-827a-6f4452e1ead6",
+              "parentUUID": "fdbf77d9-b70c-427d-8389-684262ddee7d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-004 - Login with invalid password",
+              "fullTitle": "CURA Healthcare - Login Automation TC-004 - Login with invalid password",
+              "timedOut": false,
+              "duration": 1120,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.findElement(\n            By.id('txt-username')\n        ).sendKeys('John Doe');\n        await driver.findElement(\n            By.id('txt-password')\n        ).sendKeys('wrongpassword');\n        await driver.findElement(\n            By.id('btn-login')\n        ).click();\n        const errorMessage = await driver.wait(\n            until.elementLocated(By.css('.text-danger')),\n            10000\n        );\n        assert.ok(\n            (await errorMessage.getText()).includes('Login failed')\n        );",
+              "err": {},
+              "uuid": "97677939-bf5c-444f-9021-8fa1d2973868",
+              "parentUUID": "fdbf77d9-b70c-427d-8389-684262ddee7d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC-005 - Login with valid username and password",
+              "fullTitle": "CURA Healthcare - Login Automation TC-005 - Login with valid username and password",
+              "timedOut": false,
+              "duration": 1011,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.findElement(\n            By.id('txt-username')\n        ).sendKeys('John Doe');\n        await driver.findElement(\n            By.id('txt-password')\n        ).sendKeys('ThisIsNotAPassword');\n        await driver.findElement(\n            By.id('btn-login')\n        ).click();\n        const appointmentHeading = await driver.wait(\n            until.elementLocated(\n                By.xpath(\"//h2[contains(text(),'Make Appointment')]\")\n            ),\n            15000\n        );\n        assert.equal(\n            await appointmentHeading.isDisplayed(),\n            true\n        );\n        console.log('Login successful. Appointment page displayed.');",
+              "err": {},
+              "uuid": "8a05e948-67b5-436e-a811-feed94773f92",
+              "parentUUID": "fdbf77d9-b70c-427d-8389-684262ddee7d",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "02113549-8c7d-47ba-a282-ca976735edbe",
+            "582df527-5027-43b9-87fc-9339d8c6767a",
+            "3a1b1eaa-35ea-413c-827a-6f4452e1ead6",
+            "97677939-bf5c-444f-9021-8fa1d2973868",
+            "8a05e948-67b5-436e-a811-feed94773f92"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 4074,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 60000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 60000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "12.0.3"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}
